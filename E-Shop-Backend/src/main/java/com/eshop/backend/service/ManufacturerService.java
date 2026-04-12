@@ -1,0 +1,20 @@
+package com.eshop.backend.service;
+
+import com.eshop.backend.model.Manufacturer;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface ManufacturerService {
+
+    List<Manufacturer> findAll();
+
+    Optional<Manufacturer> findById(Long id);
+
+    Optional<Manufacturer> save(Manufacturer manufacturer);
+
+    Optional<Manufacturer> update(Long id, Manufacturer manufacturer);
+
+    void delete(Long id);
+
+}
