@@ -15,6 +15,6 @@ public interface ManufacturerService {
 
     Optional<Manufacturer> update(Long id, Manufacturer manufacturer);
 
-    void delete(Long id);
+    void deleteById(Long id);
 
 }
