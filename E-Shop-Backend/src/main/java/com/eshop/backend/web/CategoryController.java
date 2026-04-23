@@ -1,6 +1,6 @@
 package com.eshop.backend.web;
 
-import com.eshop.backend.model.Category;
+import com.eshop.backend.model.domain.Category;
 import com.eshop.backend.service.CategoryService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

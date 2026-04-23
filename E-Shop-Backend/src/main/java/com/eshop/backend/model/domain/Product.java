@@ -1,4 +1,4 @@
-package com.eshop.backend.model;
+package com.eshop.backend.model.domain;
 
 import jakarta.persistence.*;
 import lombok.Data;

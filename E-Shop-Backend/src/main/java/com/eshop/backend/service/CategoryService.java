@@ -1,7 +1,6 @@
 package com.eshop.backend.service;
 
-import com.eshop.backend.model.Category;
-import com.eshop.backend.model.Manufacturer;
+import com.eshop.backend.model.domain.Category;
 
 import java.util.List;
 import java.util.Optional;

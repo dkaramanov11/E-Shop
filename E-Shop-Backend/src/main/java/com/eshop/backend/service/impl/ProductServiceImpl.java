@@ -1,9 +1,6 @@
 package com.eshop.backend.service.impl;
 
-import com.eshop.backend.model.Product;
-import com.eshop.backend.model.dto.ProductDto;
-import com.eshop.backend.repository.CategoryRepository;
-import com.eshop.backend.repository.ManufacturerRepository;
+import com.eshop.backend.model.domain.Product;
 import com.eshop.backend.repository.ProductRepository;
 import com.eshop.backend.service.CategoryService;
 import com.eshop.backend.service.ManufacturerService;

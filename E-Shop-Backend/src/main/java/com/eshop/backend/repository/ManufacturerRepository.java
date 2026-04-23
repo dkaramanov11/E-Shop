@@ -1,6 +1,6 @@
 package com.eshop.backend.repository;
 
-import com.eshop.backend.model.Manufacturer;
+import com.eshop.backend.model.domain.Manufacturer;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

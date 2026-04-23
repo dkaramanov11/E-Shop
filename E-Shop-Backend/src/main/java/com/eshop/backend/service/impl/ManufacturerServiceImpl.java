@@ -1,6 +1,6 @@
 package com.eshop.backend.service.impl;
 
-import com.eshop.backend.model.Manufacturer;
+import com.eshop.backend.model.domain.Manufacturer;
 import com.eshop.backend.repository.ManufacturerRepository;
 import com.eshop.backend.service.ManufacturerService;
 import org.springframework.stereotype.Service;

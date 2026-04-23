@@ -1,7 +1,6 @@
 package com.eshop.backend.web;
 
-import com.eshop.backend.model.Product;
-import com.eshop.backend.model.dto.ProductDto;
+import com.eshop.backend.model.domain.Product;
 import com.eshop.backend.service.ProductService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

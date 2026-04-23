@@ -1,4 +1,4 @@
-package com.eshop.backend.model;
+package com.eshop.backend.model.domain;
 
 import com.eshop.backend.model.enumerations.ShoppingCartStatus;
 import jakarta.persistence.*;

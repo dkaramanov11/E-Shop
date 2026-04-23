@@ -1,7 +1,7 @@
 package com.eshop.backend.config;
 
-import com.eshop.backend.model.Category;
-import com.eshop.backend.model.Manufacturer;
+import com.eshop.backend.model.domain.Category;
+import com.eshop.backend.model.domain.Manufacturer;
 import com.eshop.backend.repository.CategoryRepository;
 import com.eshop.backend.repository.ManufacturerRepository;
 import jakarta.annotation.PostConstruct;

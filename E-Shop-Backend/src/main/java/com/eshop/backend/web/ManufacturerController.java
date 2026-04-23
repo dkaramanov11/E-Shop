@@ -1,6 +1,6 @@
 package com.eshop.backend.web;
 
-import com.eshop.backend.model.Manufacturer;
+import com.eshop.backend.model.domain.Manufacturer;
 import com.eshop.backend.service.ManufacturerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

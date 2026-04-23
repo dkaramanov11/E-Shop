@@ -1,6 +1,6 @@
 package com.eshop.backend.service.impl;
 
-import com.eshop.backend.model.Category;
+import com.eshop.backend.model.domain.Category;
 import com.eshop.backend.repository.CategoryRepository;
 import com.eshop.backend.service.CategoryService;
 import org.springframework.stereotype.Service;
