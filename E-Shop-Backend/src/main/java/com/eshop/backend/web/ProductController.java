@@ -1,7 +1,7 @@
 package com.eshop.backend.web;
 
 import com.eshop.backend.model.domain.Product;
-import com.eshop.backend.service.ProductService;
+import com.eshop.backend.service.domain.ProductService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,7 +37,7 @@ public class ProductController {
 
     @PutMapping("/edit/{id}")
     public ResponseEntity<Product> update(@PathVariable Long id, @RequestBody ProductDto product) {
-        return productService.update(id, product)
+        return productService.update(id,  product)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }

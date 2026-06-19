@@ -1,12 +1,12 @@
-package com.eshop.backend.service.impl;
+package com.eshop.backend.service.domain.impl;
 
 import com.eshop.backend.model.domain.Category;
+import com.eshop.backend.model.exceptions.CategoryNotFoundException;
 import com.eshop.backend.repository.CategoryRepository;
-import com.eshop.backend.service.CategoryService;
+import com.eshop.backend.service.domain.CategoryService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
@@ -23,31 +23,30 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public Optional<Category> findById(Long id) {
-        return categoryRepository.findById(id);
+    public Category findById(Long id) {
+        return categoryRepository.findById(id)
+                .orElseThrow(() -> new CategoryNotFoundException(id));
     }
 
     @Override
-    public Optional<Category> save(Category category) {
-        return Optional.of(categoryRepository.save(category));
+    public Category save(Category category) {
+        return categoryRepository.save(category);
     }
 
     @Override
-    public Optional<Category> update(Long id, Category category) {
+    public Category update(Long id, Category category) {
         return categoryRepository.findById(id).map(existingCategory -> {
-            if (category.getName() != null) {
-                existingCategory.setName(category.getName());
-            }
-            if (category.getDescription() != null) {
-                existingCategory.setDescription(category.getDescription());
-            }
+            existingCategory.setName(category.getName());
+            existingCategory.setDescription(category.getDescription());
             return categoryRepository.save(existingCategory);
-        });
+        }).orElseThrow(() -> new CategoryNotFoundException(id));
     }
-
 
     @Override
     public void deleteById(Long id) {
+        if (!categoryRepository.existsById(id)) {
+            throw new CategoryNotFoundException(id);
+        }
         categoryRepository.deleteById(id);
     }
 }

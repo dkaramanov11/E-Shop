@@ -1,12 +1,12 @@
-package com.eshop.backend.service.impl;
+package com.eshop.backend.service.domain.impl;
 
 import com.eshop.backend.model.domain.Manufacturer;
+import com.eshop.backend.model.exceptions.ManufacturerNotFoundException;
 import com.eshop.backend.repository.ManufacturerRepository;
-import com.eshop.backend.service.ManufacturerService;
+import com.eshop.backend.service.domain.ManufacturerService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ManufacturerServiceImpl implements ManufacturerService {
@@ -23,30 +23,31 @@ public class ManufacturerServiceImpl implements ManufacturerService {
     }
 
     @Override
-    public Optional<Manufacturer> findById(Long id) {
-        return manufacturerRepository.findById(id);
+    public Manufacturer findById(Long id) {
+        return manufacturerRepository.findById(id)
+                .orElseThrow(() -> new ManufacturerNotFoundException(id));
     }
 
     @Override
-    public Optional<Manufacturer> save(Manufacturer manufacturer) {
-        return Optional.of(manufacturerRepository.save(manufacturer));
+    public Manufacturer save(Manufacturer manufacturer) {
+        return manufacturerRepository.save(manufacturer);
     }
 
     @Override
-    public Optional<Manufacturer> update(Long id, Manufacturer manufacturer) {
+    public Manufacturer update(Long id, Manufacturer manufacturer) {
         return manufacturerRepository.findById(id).map(existingManufacturer -> {
-            if(manufacturer.getName() != null){
-                existingManufacturer.setName(manufacturer.getName());
-            }
-            if(manufacturer.getAddress() != null){
-                existingManufacturer.setAddress(manufacturer.getAddress());
-            }
+            existingManufacturer.setName(manufacturer.getName());
+            existingManufacturer.setAddress(manufacturer.getAddress());
             return manufacturerRepository.save(existingManufacturer);
-        });
+        }).orElseThrow(() -> new ManufacturerNotFoundException(id));
     }
 
     @Override
     public void deleteById(Long id) {
+        if (!manufacturerRepository.existsById(id)) {
+            throw new ManufacturerNotFoundException(id);
+        }
+
         manufacturerRepository.deleteById(id);
     }
 }
