@@ -1,7 +1,8 @@
 package com.eshop.backend.web;
 
-import com.eshop.backend.model.domain.Product;
-import com.eshop.backend.service.domain.ProductService;
+import com.eshop.backend.model.dto.CreateProductDto;
+import com.eshop.backend.model.dto.DisplayProductDto;
+import com.eshop.backend.service.application.ProductApplicationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,45 +11,37 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
-    private final ProductService productService;
 
-    public ProductController(ProductService productService) {
-        this.productService = productService;
+    private final ProductApplicationService productApplicationService;
+
+    public ProductController(ProductApplicationService productApplicationService) {
+        this.productApplicationService = productApplicationService;
     }
 
     @GetMapping
-    public List<Product> findAll() {
-        return productService.findAll();
+    public List<DisplayProductDto> findAll() {
+        return productApplicationService.findAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> findById(@PathVariable Long id) {
-        return productService.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<DisplayProductDto> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(productApplicationService.findById(id));
     }
 
     @PostMapping("/add")
-    public ResponseEntity<Product> save(@RequestBody ProductDto product) {
-        return productService.save(product)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<DisplayProductDto> save(@RequestBody CreateProductDto product) {
+        return ResponseEntity.ok(productApplicationService.save(product));
     }
 
     @PutMapping("/edit/{id}")
-    public ResponseEntity<Product> update(@PathVariable Long id, @RequestBody ProductDto product) {
-        return productService.update(id,  product)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<DisplayProductDto> update(@PathVariable Long id,
+                                                    @RequestBody CreateProductDto product) {
+        return ResponseEntity.ok(productApplicationService.update(id, product));
     }
 
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        if (productService.findById(id).isPresent()) {
-            productService.deleteById(id);
-            return ResponseEntity.ok().build();
-        }
-        return ResponseEntity.notFound().build();
+        productApplicationService.deleteById(id);
+        return ResponseEntity.ok().build();
     }
-
 }

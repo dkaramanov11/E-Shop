@@ -1,7 +1,8 @@
 package com.eshop.backend.web;
 
-import com.eshop.backend.model.domain.Category;
-import com.eshop.backend.service.domain.CategoryService;
+import com.eshop.backend.model.dto.CreateCategoryDto;
+import com.eshop.backend.model.dto.DisplayCategoryDto;
+import com.eshop.backend.service.application.CategoryApplicationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,47 +12,36 @@ import java.util.List;
 @RequestMapping("/api/categories")
 public class CategoryController {
 
-    private final CategoryService categoryService;
+    private final CategoryApplicationService categoryApplicationService;
 
-    public CategoryController(CategoryService categoryService) {
-        this.categoryService = categoryService;
+    public CategoryController(CategoryApplicationService categoryApplicationService) {
+        this.categoryApplicationService = categoryApplicationService;
     }
 
     @GetMapping
-    public List<Category> findAll() {
-        return categoryService.findAll();
+    public List<DisplayCategoryDto> findAll() {
+        return categoryApplicationService.findAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Category> findById(@PathVariable Long  id) {
-        return categoryService.findById(id)
-                .map(c -> ResponseEntity.ok().body(c))
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<DisplayCategoryDto> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(categoryApplicationService.findById(id));
     }
 
     @PostMapping("/add")
-    public ResponseEntity<Category> save(@RequestBody Category category) {
-        return categoryService.save(category)
-                .map(c -> ResponseEntity.ok().body(c))
-                .orElseGet(() -> ResponseEntity.badRequest().build());
+    public ResponseEntity<DisplayCategoryDto> save(@RequestBody CreateCategoryDto category) {
+        return ResponseEntity.ok(categoryApplicationService.save(category));
     }
 
     @PutMapping("/edit/{id}")
-    public ResponseEntity<Category> update(@PathVariable Long id, @RequestBody Category category) {
-        return categoryService.update(id, category)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<DisplayCategoryDto> update(@PathVariable Long id,
+                                                     @RequestBody CreateCategoryDto category) {
+        return ResponseEntity.ok(categoryApplicationService.update(id, category));
     }
 
-    @DeleteMapping
-    public ResponseEntity<Category> deleteById(@RequestBody Long  id) {
-        if (categoryService.findById(id).isPresent()) {
-            categoryService.deleteById(id);
-            return ResponseEntity.noContent().build();
-        }else {
-            return ResponseEntity.notFound().build();
-        }
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        categoryApplicationService.deleteById(id);
+        return ResponseEntity.ok().build();
     }
-
-
 }

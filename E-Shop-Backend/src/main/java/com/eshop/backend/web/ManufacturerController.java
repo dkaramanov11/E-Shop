@@ -1,7 +1,8 @@
 package com.eshop.backend.web;
 
-import com.eshop.backend.model.domain.Manufacturer;
-import com.eshop.backend.service.domain.ManufacturerService;
+import com.eshop.backend.model.dto.CreateManufacturerDto;
+import com.eshop.backend.model.dto.DisplayManufacturerDto;
+import com.eshop.backend.service.application.ManufacturerApplicationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,46 +12,36 @@ import java.util.List;
 @RequestMapping("/api/manufacturers")
 public class ManufacturerController {
 
-    private final ManufacturerService manufacturerService;
+    private final ManufacturerApplicationService manufacturerApplicationService;
 
-    public ManufacturerController(ManufacturerService manufacturerService) {
-        this.manufacturerService = manufacturerService;
+    public ManufacturerController(ManufacturerApplicationService manufacturerApplicationService) {
+        this.manufacturerApplicationService = manufacturerApplicationService;
     }
 
     @GetMapping
-    public List<Manufacturer> findAll() {
-        return this.manufacturerService.findAll();
+    public List<DisplayManufacturerDto> findAll() {
+        return manufacturerApplicationService.findAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Manufacturer> findByID(@PathVariable Long id) {
-        return this.manufacturerService.findById(id)
-                .map(m -> ResponseEntity.ok().body(m))
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<DisplayManufacturerDto> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(manufacturerApplicationService.findById(id));
     }
 
     @PostMapping("/add")
-    public ResponseEntity<Manufacturer> save(@RequestBody Manufacturer manufacturer) {
-        return this.manufacturerService.save(manufacturer)
-                .map(m -> ResponseEntity.ok().body(m))
-                .orElseGet(() -> ResponseEntity.badRequest().build());
+    public ResponseEntity<DisplayManufacturerDto> save(@RequestBody CreateManufacturerDto manufacturer) {
+        return ResponseEntity.ok(manufacturerApplicationService.save(manufacturer));
     }
 
     @PutMapping("/edit/{id}")
-    public ResponseEntity<Manufacturer> update(@PathVariable Long id, @RequestBody Manufacturer manufacturer) {
-        return this.manufacturerService.update(id, manufacturer)
-                .map(m -> ResponseEntity.ok().body(m))
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<DisplayManufacturerDto> update(@PathVariable Long id,
+                                                         @RequestBody CreateManufacturerDto manufacturer) {
+        return ResponseEntity.ok(manufacturerApplicationService.update(id, manufacturer));
     }
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> deleteById(@PathVariable Long id) {
-        if (manufacturerService.findById(id).isPresent()) {
-            manufacturerService.deleteById(id);
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        manufacturerApplicationService.deleteById(id);
+        return ResponseEntity.ok().build();
     }
-
 }

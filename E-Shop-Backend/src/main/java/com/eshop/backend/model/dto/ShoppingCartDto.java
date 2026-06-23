@@ -1,7 +1,6 @@
-package com.eshop.backend.model.domain;
+package com.eshop.backend.model.dto;
 
-import com.eshop.backend.model.dto.DisplayProductDto;
-import com.eshop.backend.model.dto.DisplayUserDto;
+import com.eshop.backend.model.domain.ShoppingCart;
 import com.eshop.backend.model.enumerations.ShoppingCartStatus;
 
 import java.time.LocalDateTime;
@@ -24,5 +23,9 @@ public record ShoppingCartDto(
                 shoppingCart.getStatus()
         );
     }
-
+    public static List<ShoppingCartDto> from(List<ShoppingCart> shoppingCarts) {
+        return shoppingCarts.stream()
+                .map(ShoppingCartDto::from)
+                .toList();
+    }
 }
