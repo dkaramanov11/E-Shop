@@ -35,9 +35,9 @@ public class WebSecurityConfig {
                 .headers(headers -> headers.frameOptions(frame -> frame.disable()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/api/products",
-                                "/api/categories",
-                                "/api/manufacturers",
+                                "/api/products/**",
+                                "/api/categories/**",
+                                "/api/manufacturers/**",
                                 "/api/users/register",
                                 "/api/users/login",
                                 "/h2/**",
