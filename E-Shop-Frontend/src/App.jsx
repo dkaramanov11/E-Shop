@@ -1,70 +1,19 @@
-import Products from "./ui/components/products/Products/Products.jsx";
-import React from 'react';
-import {Container} from "@mui/material";
+import { BrowserRouter, Route, Routes } from "react-router";
+import ProductsPage from "./ui/pages/ProductsPage/ProductsPage";
+import Layout from "./ui/components/layout/Layout/Layout";
+import HomePage from "./ui/pages/HomePage/HomePage";
 
-function App() {
-    const products = [
-        {
-            "id" : 1,
-            "name": "Nike Shoes",
-            "price": 5900,
-            "quantity": 20,
-        },
-        {
-            "id" : 2,
-            "name": "Adidas Shoes",
-            "price": 4000,
-            "quantity": 25,
-        },
-        {
-            "id" : 3,
-            "name": "Puma Shoes",
-            "price": 2900,
-            "quantity": 30,
-        },
-        {
-            "id" : 4,
-            "name": "Nike Shirt",
-            "price": 5900,
-            "quantity": 20,
-        },
-        {
-            "id" : 5,
-            "name": "Adidas Shirt",
-            "price": 4000,
-            "quantity": 25,
-        },
-        {
-            "id" : 6,
-            "name": "Puma Shirt",
-            "price": 2900,
-            "quantity": 30,
-        },
-        {
-            "id" : 7,
-            "name": "Nike Shorts",
-            "price": 5900,
-            "quantity": 20,
-        },
-        {
-            "id" : 8,
-            "name": "Adidas Shorts",
-            "price": 4000,
-            "quantity": 25,
-        },
-        {
-            "id" : 9,
-            "name": "Puma Shorts",
-            "price": 2900,
-            "quantity": 30,
-        }
-    ];
-
+const App = () => {
     return (
-        <Container maxWidth="lg">
-            <Products products={products}/>
-        </Container>
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Layout />}>
+                    <Route index element={<HomePage />} />
+                    <Route path="products" element={<ProductsPage />} />
+                </Route>
+            </Routes>
+        </BrowserRouter>
     );
-}
+};
 
 export default App;
