@@ -1,6 +1,18 @@
+import React from 'react';
+import {Box, Container, Typography} from "@mui/material";
+
 const HomePage = () => {
     return (
-        <h1>Welcome to E-Shop</h1>
+        <Box sx={{m:0, p:0}}>
+            <Container maxWidth="xl" sx={{mt:3, py: 3}}>
+                <Typography variant="h4" gutterBottom>
+                    Welcome to E-Shop App! 👋
+                </Typography>
+                <Typography variant="body1" sx={{ mb: 4 }}>
+                    This is the home page.
+                </Typography>
+            </Container>
+        </Box>
     );
 };
 

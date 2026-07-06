@@ -6,7 +6,7 @@ import {Box, Button, Card, CardActions, CardContent, Typography} from "@mui/mate
 
 const Product = ({product}) => {
     return (
-        <Card sx={{boxShadow: 3, borderRadius: 2, p: 1, maxWidth: 300}}>
+        <Card sx={{boxShadow: 3, borderRadius: 2, p: 1}}>
             <CardContent>
                 <Typography variant="h5">{product.name}</Typography>
                 <Typography variant="subtitle2">

@@ -34,17 +34,18 @@ public class WebSecurityConfig {
                 .cors(Customizer.withDefaults())
                 .headers(headers -> headers.frameOptions(frame -> frame.disable()))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
-                                "/api/products/**",
-                                "/api/categories/**",
-                                "/api/manufacturers/**",
-                                "/api/users/register",
-                                "/api/users/login",
-                                "/h2/**",
-                                "/swagger-ui/**",
-                                "/v3/api-docs/**"
-                        ).permitAll()
-                        .anyRequest().authenticated()
+//                        .requestMatchers(
+//                                "/api/products/**",
+//                                "/api/categories/**",
+//                                "/api/manufacturers/**",
+//                                "/api/users/register",
+//                                "/api/users/login",
+//                                "/h2/**",
+//                                "/swagger-ui/**",
+//                                "/v3/api-docs/**"
+//                        ).permitAll()
+//                        .anyRequest().authenticated()
+                                .anyRequest().permitAll()
                 )
                 .formLogin(Customizer.withDefaults())
                 .logout(Customizer.withDefaults());
