@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import productRepository from "../repository/productRepository.js";
 
 const initialState = {
@@ -9,7 +9,7 @@ const initialState = {
 const useProducts = () => {
     const [state, setState] = useState(initialState);
 
-    useEffect(() => {
+    const fetchProducts = useCallback(() => {
         productRepository
             .findAll()
             .then((response) => {
@@ -21,7 +21,41 @@ const useProducts = () => {
             .catch((error) => console.log(error));
     }, []);
 
-    return state;
+    const onAdd = useCallback((data) => {
+        productRepository
+            .add(data)
+            .then(() => {
+                console.log("Successfully added a new product.");
+                fetchProducts();
+            })
+            .catch((error) => console.log(error));
+    }, [fetchProducts]);
+
+    const onEdit = useCallback((id, data) => {
+        productRepository
+            .edit(id, data)
+            .then(() => {
+                console.log(`Successfully edited the product with ID ${id}.`);
+                fetchProducts();
+            })
+            .catch((error) => console.log(error));
+    }, [fetchProducts]);
+
+    const onDelete = useCallback((id) => {
+        productRepository
+            .delete(id)
+            .then(() => {
+                console.log(`Successfully deleted the product with ID ${id}.`);
+                fetchProducts();
+            })
+            .catch((error) => console.log(error));
+    }, [fetchProducts]);
+
+    useEffect(() => {
+        fetchProducts();
+    }, [fetchProducts]);
+
+    return {...state, onAdd: onAdd, onEdit: onEdit, onDelete: onDelete};
 };
 
 export default useProducts;
